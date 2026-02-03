@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pottery Antiques Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --clay-dark: #3d2e28;
+            --clay-medium: #6b5347;
+            --terracotta: #c65d3b;
+            --cream: #f5f1e8;
+            --sand: #e8dcc4;
+            --glaze-blue: #5b8a9a;
+            --accent-gold: #b8934a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sand) 100%);
+            color: var(--clay-dark);
+            overflow-x: hidden;
+        }
+
+        /* Decorative background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(61, 46, 40, 0.02) 35px, rgba(61, 46, 40, 0.02) 70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--clay-dark);
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--clay-medium);
+            margin-top: 35px;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            padding: 60px 0 100px;
+        }
+
+        .pottery-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 40px rgba(61, 46, 40, 0.1),
+                0 2px 8px rgba(61, 46, 40, 0.05);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease-out backwards;
+            position: relative;
+        }
+
+        .pottery-item:nth-child(1) { animation-delay: 0.1s; }
+        .pottery-item:nth-child(2) { animation-delay: 0.2s; }
+        .pottery-item:nth-child(3) { animation-delay: 0.3s; }
+        .pottery-item:nth-child(4) { animation-delay: 0.4s; }
+        .pottery-item:nth-child(5) { animation-delay: 0.5s; }
+        .pottery-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .pottery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(184, 147, 74, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .pottery-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 
+                0 25px 60px rgba(61, 46, 40, 0.15),
+                0 5px 15px rgba(61, 46, 40, 0.08);
+        }
+
+        .pottery-item:hover::before {
+            opacity: 1;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(135deg, var(--sand), var(--cream));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent 70%);
+            pointer-events: none;
+        }
+
+        .pottery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pottery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .pottery-icon {
+            font-size: 80px;
+            color: var(--clay-medium);
+            opacity: 0.3;
+        }
+
+        .pottery-info {
+            padding: 30px;
+        }
+
+        .pottery-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--clay-dark);
+            margin-bottom: 10px;
+        }
+
+        .pottery-period {
+            font-size: 0.95rem;
+            color: var(--terracotta);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .pottery-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--clay-medium);
+            margin-bottom: 20px;
+        }
+
+        .pottery-details {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(61, 46, 40, 0.1);
+        }
+
+        .detail-item {
+            font-size: 0.9rem;
+            color: var(--clay-medium);
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--clay-dark);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--clay-medium);
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pottery Antiques</h1>
+            <p class="subtitle">A Curated Collection of Timeless Earthenware</p>
+        </header>
+
+        <div class="gallery">
+            <!-- Item 1 -->
+            <div class="pottery-item">
+                <div class="image-container">
+                    <span class="pottery-icon">⚱</span>
+                    <!-- Replace with: <img src="your-image-1.jpg" alt="Ming Dynasty Vase"> -->
+                </div>
+                <div class="pottery-info">
+                    <h2 class="pottery-title">Ming Dynasty Vase</h2>
+                    <p class="pottery-period">15th Century</p>
+                    <p class="pottery-description">
+                        An exquisite blue and white porcelain vase featuring intricate floral motifs and traditional Chinese craftsmanship. The cobalt blue glaze displays masterful brush work characteristic of the Ming period.
+                    </p>
+                    <div class="pottery-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Origin:</span> China
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Height:</span> 32 cm
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Material:</span> Porcelain
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="pottery-item">
+                <div class="image-container">
+                    <span class="pottery-icon">🏺</span>
+                    <!-- Replace with: <img src="your-image-2.jpg" alt="Greek Amphora"> -->
+                </div>
+                <div class="pottery-info">
+                    <h2 class="pottery-title">Attic Black-Figure Amphora</h2>
+                    <p class="pottery-period">6th Century BCE</p>
+                    <p class="pottery-description">
+                        A stunning example of Ancient Greek pottery depicting mythological scenes with black-figure technique. The vessel showcases warriors and deities in classical Athenian style.
+                    </p>
+                    <div class="pottery-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Origin:</span> Athens, Greece
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Height:</span> 45 cm
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Material:</span> Terracotta
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="pottery-item">
+                <div class="image-container">
+                    <span class="pottery-icon">🏺</span>
+                    <!-- Replace with: <img src="your-image-3.jpg" alt="Japanese Tea Bowl"> -->
+                </div>
+                <div class="pottery-info">
+                    <h2 class="pottery-title">Raku Tea Bowl</h2>
+                    <p class="pottery-period">17th Century</p>
+                    <p class="pottery-description">
+                        Hand-molded tea bowl with distinctive crackled black glaze, used in traditional Japanese tea ceremonies. The asymmetrical form reflects the wabi-sabi aesthetic philosophy.
+                    </p>
+                    <div class="pottery-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Origin:</span> Kyoto, Japan
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Diameter:</span> 12 cm
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Material:</span> Raku Clay
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="pottery-item">
+                <div class="image-container">
+                    <span class="pottery-icon">⚱</span>
+                    <!-- Replace with: <img src="your-image-4.jpg" alt="Persian Pottery"> -->
+                </div>
+                <div class="pottery-info">
+                    <h2 class="pottery-title">Persian Lustre Bowl</h2>
+                    <p class="pottery-period">13th Century</p>
+                    <p class="pottery-description">
+                        Magnificent Islamic pottery with golden lustre decoration featuring calligraphic inscriptions and geometric patterns. The metallic sheen was achieved through reduction firing techniques.
+                    </p>
+                    <div class="pottery-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Origin:</span> Kashan, Persia
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Diameter:</span> 28 cm
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Material:</span> Fritware
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="pottery-item">
+                <div class="image-container">
+                    <span class="pottery-icon">🏺</span>
+                    <!-- Replace with: <img src="your-image-5.jpg" alt="Native American Pottery"> -->
+                </div>
+                <div class="pottery-info">
+                    <h2 class="pottery-title">Ancestral Pueblo Jar</h2>
+                    <p class="pottery-period">12th Century</p>
+                    <p class="pottery-description">
+                        Beautifully preserved black-on-white storage jar with geometric and naturalistic designs. Created using traditional coil-building methods by Ancestral Puebloan artisans.
+                    </p>
+                    <div class="pottery-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Origin:</span> New Mexico, USA
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Height:</span> 25 cm
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Material:</span> Clay
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="pottery-item">
+                <div class="image-container">
+                    <span class="pottery-icon">⚱</span>
+                    <!-- Replace with: <img src="your-image-6.jpg" alt="English Delftware"> -->
+                </div>
+                <div class="pottery-info">
+                    <h2 class="pottery-title">English Delftware Charger</h2>
+                    <p class="pottery-period">18th Century</p>
+                    <p class="pottery-description">
+                        Large decorative plate with tin-glazed finish, painted with floral designs in blue and ochre. Represents the height of English delftware production in London.
+                    </p>
+                    <div class="pottery-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Origin:</span> London, England
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Diameter:</span> 34 cm
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Material:</span> Earthenware
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Preserving the artistry of ancient civilizations, one piece at a time.
+        </footer>
+    </div>
+</body>
+</html>
